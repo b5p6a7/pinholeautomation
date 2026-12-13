@@ -8,7 +8,7 @@
 // policies stay accurate: Google signals off, no Google Ads link, advertising
 // data-sharing off, and data retention set to 14 months.
 (() => {
-  const MEASUREMENT_ID = "";
+  const MEASUREMENT_ID = "G-RJK7LZHC4K";
 
   if (!MEASUREMENT_ID) return;
 
