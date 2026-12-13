@@ -1,0 +1,3 @@
+# Local preview helpers: kept in the repo, never published to the live site.
+serve.mjs
+screenshot.mjs

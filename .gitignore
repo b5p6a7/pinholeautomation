@@ -1,2 +1,7 @@
 .DS_Store
 CLAUDE*.md
+node_modules/
+package.json
+package-lock.json
+temporary screenshots/
+www.prosperspark.com_ai-automation-consulting_.png
