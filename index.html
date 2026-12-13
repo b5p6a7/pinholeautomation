@@ -3,205 +3,284 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pinhole Automation | AI automation for family law firms</title>
-<meta name="description" content="Pinhole Automation designs and installs AI workflows for family law practices: intake, financial disclosures, support calculations, deadlines and client updates, with an attorney reviewing every output that matters.">
+<title>Pinhole Automation | Automation for family law firms</title>
+<meta name="description" content="Pinhole Automation connects the software your family law firm already uses and automates the administrative work around each matter: intake, document collection, reminders and court forms.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
+    /* Brand palette (brand_assets/pinhole automation core brand assets.png) */
     --navy: #0B347D;
     --deep-navy: #07295F;
     --silver: #BCC6D5;
     --slate: #7E8796;
     --white: #FFFFFF;
-    --mist: #F2F4F8;          /* light tint of Silver Gray, for alternating sections */
+    /* Derived */
+    --mist: #F2F5F9;
     --ink: #07295F;
-    --body: #3A4558;          /* Deep Navy mixed toward Slate, for long-form text */
-    --rule: #DCE2EB;
+    --body: #33405A;
+    --line: #DDE3EC;
+    --navy-hover: #0E3F96;
 
-    --step--1: 0.875rem;
-    --step-0: 1.0625rem;
-    --step-1: 1.25rem;
-    --step-2: 1.625rem;
-    --step-3: clamp(1.875rem, 3.2vw, 2.5rem);
-    --step-4: clamp(2.375rem, 5.4vw, 4.25rem);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow-1: 0 1px 2px rgba(7, 41, 95, .05), 0 2px 8px rgba(7, 41, 95, .04);
+    --shadow-2: 0 2px 4px rgba(7, 41, 95, .06), 0 12px 32px rgba(7, 41, 95, .14);
 
-    --gutter: clamp(1rem, 4vw, 2.5rem);
+    --gutter: 1.25rem;
     --max: 72rem;
+    --band: 4rem;
   }
+  @media (min-width: 40rem) { :root { --gutter: 1.75rem; --band: 5rem; } }
+  @media (min-width: 64rem) { :root { --band: 6rem; } }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
   body {
     margin: 0;
     font-family: "Montserrat", "Avenir Next", Avenir, system-ui, sans-serif;
-    font-size: var(--step-0);
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.7;
     color: var(--body);
     background: var(--white);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-
-  h1, h2, h3 { color: var(--ink); margin: 0; line-height: 1.12; letter-spacing: -0.02em; }
-  h1 { font-size: var(--step-4); font-weight: 800; letter-spacing: -0.03em; }
-  h2 { font-size: var(--step-3); font-weight: 700; }
-  h3 { font-size: var(--step-1); font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
-  p { margin: 0; }
-  a { color: var(--navy); }
-
-  :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 2px; }
+  ::selection { background: var(--silver); color: var(--deep-navy); }
+  h1, h2, h3 { color: var(--ink); margin: 0; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(2.125rem, 6vw, 3.5rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; }
+  h2 { font-size: clamp(1.75rem, 4.2vw, 2.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
+  h3 { font-size: 1.1875rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+  p, ul, ol { margin: 0; }
+  a { color: var(--navy); font-weight: 600; text-underline-offset: 3px; }
+  a:hover { color: var(--navy-hover); }
+  :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: 4px; }
   .on-dark :focus-visible { outline-color: var(--white); }
 
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-  .measure { max-width: 38rem; }
-
   .skip { position: absolute; left: -9999px; top: 0; }
-  .skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--white); padding: .5rem 1rem; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--white); padding: .5rem 1rem; }
+
+  .label { display: block; font-size: .8125rem; font-weight: 700; letter-spacing: .04em; color: var(--navy); margin-bottom: .6rem; }
+  .lede { font-size: 1.0625rem; max-width: 46rem; }
+  @media (min-width: 40rem) { .lede { font-size: 1.125rem; } }
 
   /* Buttons */
   .btn {
-    display: inline-block;
-    font: inherit;
-    font-weight: 600;
-    font-size: 1rem;
-    text-decoration: none;
-    padding: .9rem 1.5rem;
-    border-radius: 999px;
-    border: 2px solid var(--navy);
-    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 3rem; padding: .75rem 1.5rem;
+    font: inherit; font-weight: 700; font-size: .9375rem; line-height: 1.2;
+    text-decoration: none; border-radius: 999px; border: 2px solid transparent; cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .15s cubic-bezier(.34, 1.56, .64, 1);
   }
+  .btn:active { transform: scale(.97); }
   .btn-primary { background: var(--navy); color: var(--white); }
-  .btn-primary:hover { background: var(--deep-navy); border-color: var(--deep-navy); }
-  .btn-quiet { color: var(--navy); background: transparent; }
-  .btn-quiet:hover { background: var(--mist); }
-  .on-dark .btn-primary { background: var(--white); color: var(--deep-navy); border-color: var(--white); }
-  .on-dark .btn-primary:hover { background: var(--silver); border-color: var(--silver); }
+  .btn-primary:hover { background: var(--navy-hover); color: var(--white); }
+  .btn-light { background: var(--white); color: var(--deep-navy); }
+  .btn-light:hover { background: var(--silver); color: var(--deep-navy); }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
 
   /* Header */
-  .site-header { border-bottom: 1px solid var(--rule); background: var(--white); position: sticky; top: 0; z-index: 5; }
-  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4.5rem; }
-  .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
-  .brand svg { width: 2.4rem; height: 2.4rem; flex: none; }
+  .site-header { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 1px solid var(--line); }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4.25rem; }
+  .brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; border-radius: 6px; }
+  .brand svg { width: 2.25rem; height: 2.25rem; flex: none; }
   .wordmark { display: flex; flex-direction: column; line-height: 1; }
-  .wordmark b { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.03em; color: var(--navy); }
+  .wordmark b { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; color: var(--navy); }
   .wordmark b span { color: var(--slate); }
-  .wordmark small { font-weight: 500; font-size: .62rem; letter-spacing: .32em; color: var(--deep-navy); margin-top: .2rem; }
-  .nav { display: flex; align-items: center; gap: 1.75rem; }
-  .nav a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; }
-  .nav a:not(.btn):hover { color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
-  .nav .btn { padding: .6rem 1.15rem; font-size: .92rem; }
-  @media (max-width: 52rem) { .nav a:not(.btn) { display: none; } }
-  @media (max-width: 30rem) { .nav .long { display: none; } }
-  @media (max-width: 26rem) { .nav .btn { padding: .55rem .9rem; font-size: .85rem; } .wordmark small { display: none; } }
+  .wordmark small { font-weight: 500; font-size: .6rem; letter-spacing: .32em; color: var(--deep-navy); margin-top: .22rem; }
+  .nav { display: none; }
+  .nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .9375rem; padding: .5rem 0; border-radius: 4px; }
+  .nav a:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .nav a:active { color: var(--deep-navy); }
+  .header-cta { display: none; }
+  .menu-btn {
+    display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem;
+    background: transparent; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); cursor: pointer;
+  }
+  .menu-btn:hover { background: var(--mist); }
+  .menu-btn:active { background: var(--line); }
+  .menu-btn svg { width: 1.25rem; height: 1.25rem; }
+  .menu-btn .close { display: none; }
+  .menu-btn[aria-expanded="true"] .open { display: none; }
+  .menu-btn[aria-expanded="true"] .close { display: block; }
+  .mobile-nav { display: none; border-top: 1px solid var(--line); background: var(--white); padding: .5rem var(--gutter) 1.25rem; }
+  .mobile-nav.is-open { display: block; }
+  .mobile-nav a:not(.btn) { display: block; padding: .8rem 0; color: var(--ink); text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--line); }
+  .mobile-nav a:not(.btn):hover { color: var(--navy); }
+  .mobile-nav .btn { margin-top: 1rem; width: 100%; }
+  @media (min-width: 60rem) {
+    .nav { display: flex; gap: 2rem; }
+    .header-cta { display: inline-flex; min-height: 2.75rem; padding: .55rem 1.25rem; font-size: .875rem; }
+    .menu-btn, .mobile-nav, .mobile-nav.is-open { display: none; }
+  }
 
   /* Hero */
-  .hero { padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3.5rem, 8vw, 6rem); overflow: hidden; }
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-  .hero h1 { max-width: 15ch; }
-  .hero-lede { font-size: var(--step-1); line-height: 1.55; margin-top: 1.5rem; max-width: 34rem; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
-  .hero-note { margin-top: 1.25rem; font-size: var(--step--1); color: var(--slate); }
-  .aperture-stage { position: relative; justify-self: end; width: min(100%, 30rem); aspect-ratio: 1; }
-  .aperture-stage svg { width: 100%; height: 100%; display: block; overflow: visible; }
-  @media (max-width: 52rem) {
-    .hero .wrap { grid-template-columns: 1fr; }
-    .aperture-stage { order: -1; justify-self: start; width: min(46vw, 13rem); }
+  .hero { background: var(--deep-navy); color: var(--silver); padding: 3.5rem 0 4rem; overflow: hidden; }
+  .hero .wrap { display: grid; gap: 3rem; align-items: center; }
+  .hero h1 { color: var(--white); max-width: 14ch; }
+  .hero-lede { margin-top: 1.25rem; font-size: 1.0625rem; line-height: 1.7; color: #DCE3EE; max-width: 36rem; }
+  .hero .btn { margin-top: 2rem; }
+  .hero-note { margin-top: .9rem; font-size: .875rem; color: var(--silver); }
+  @media (min-width: 64rem) {
+    .hero { padding: 5.5rem 0 6rem; }
+    .hero .wrap { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 4rem; }
+    .hero-lede { font-size: 1.125rem; }
   }
 
-  /* Section rhythm */
-  .band { padding: clamp(4rem, 9vw, 7rem) 0; }
-  .band-mist { background: var(--mist); }
-  .band-navy { background: var(--deep-navy); color: var(--silver); }
-  .band-navy h2, .band-navy h3 { color: var(--white); }
-  .section-head { display: grid; gap: 1rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
-  .section-head p { font-size: var(--step-1); line-height: 1.55; max-width: 40rem; }
-
-  /* Ledger: task / automation / attorney */
-  .ledger { width: 100%; border-collapse: collapse; }
-  .ledger th { text-align: left; font-size: var(--step--1); font-weight: 600; color: var(--slate); padding: 0 1.5rem 1rem 0; border-bottom: 2px solid var(--navy); }
-  .ledger td { vertical-align: top; padding: 1.6rem 1.5rem 1.6rem 0; border-bottom: 1px solid var(--rule); }
-  .ledger th:last-child, .ledger td:last-child { padding-right: 0; }
-  .ledger td:first-child { width: 22%; }
-  .ledger td:nth-child(2) { width: 46%; }
-  .ledger td:first-child h3 { font-size: var(--step-1); }
-  .ledger td:last-child { color: var(--deep-navy); font-weight: 500; }
-  .ledger td:last-child::before {
-    content: ""; display: inline-block; width: .6rem; height: .6rem; border-radius: 50%;
-    background: var(--navy); margin-right: .55rem; vertical-align: .08em;
+  /* Hero mockup: the one bold element */
+  .mock { position: relative; max-width: 30rem; width: 100%; justify-self: center; padding-bottom: 5.5rem; }
+  .mock-card { background: var(--white); color: var(--body); border-radius: var(--radius); box-shadow: 0 24px 60px rgba(0, 0, 0, .28), 0 4px 12px rgba(0, 0, 0, .12); overflow: hidden; }
+  .mock-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+  .mock-head strong { display: block; color: var(--ink); font-size: .9375rem; line-height: 1.3; }
+  .mock-head span { display: block; font-size: .75rem; color: var(--slate); line-height: 1.4; }
+  .mock-mark { width: 1.75rem; height: 1.75rem; flex: none; }
+  .mock-list { list-style: none; padding: .5rem 1.25rem; }
+  .mock-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .65rem 0; font-size: .8125rem; line-height: 1.4; border-bottom: 1px solid var(--line); }
+  .mock-list li:last-child { border-bottom: 0; }
+  .mock-list .file { display: flex; align-items: center; gap: .6rem; color: var(--ink); font-weight: 600; }
+  .mock-list .file svg { width: 1rem; height: 1rem; flex: none; color: var(--slate); }
+  .tag { flex: none; font-size: .6875rem; font-weight: 700; padding: .2rem .55rem; border-radius: 999px; white-space: nowrap; }
+  .tag-ok { background: #E7EEF8; color: var(--navy); }
+  .tag-miss { background: var(--deep-navy); color: var(--white); }
+  .mock-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1.25rem; background: var(--mist); font-size: .8125rem; color: var(--ink); font-weight: 600; }
+  .mock-foot .pill { background: var(--navy); color: var(--white); font-size: .75rem; padding: .4rem .8rem; border-radius: 999px; white-space: nowrap; }
+  .mock-note {
+    position: absolute; right: -.25rem; bottom: 0; width: min(17rem, 78%);
+    background: var(--white); border-radius: 12px; padding: .85rem 1rem; box-shadow: var(--shadow-2);
+    border-left: 4px solid var(--navy); font-size: .75rem; line-height: 1.5; color: var(--body);
   }
+  .mock-note strong { display: block; color: var(--ink); font-size: .8125rem; margin-bottom: .15rem; }
+  @media (min-width: 64rem) { .mock { justify-self: end; } .mock-note { right: -1.5rem; } }
+
+  /* Bands */
+  .band { padding: var(--band) 0; }
+  .band-mist { background: var(--mist); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .band-tight { padding: 2.5rem 0; }
+  .head { margin-bottom: 2.5rem; }
+  .head p { margin-top: 1rem; }
+
+  .short-answer p { font-size: 1.0625rem; max-width: 50rem; color: var(--ink); }
+  @media (min-width: 40rem) { .short-answer p { font-size: 1.1875rem; } }
+
+  .intro .sub { margin-top: .5rem; font-size: clamp(1.25rem, 2.6vw, 1.5rem); font-weight: 600; color: var(--slate); letter-spacing: -0.01em; }
+  .intro .lede { margin-top: 1.5rem; }
+
+  /* Stacked text blocks (reference "Getting started" blocks) */
+  .stack { display: grid; gap: 3.5rem; }
+  .stack > div { max-width: 50rem; }
+  @media (min-width: 64rem) { .stack > div { padding-left: 2.25rem; } }
+  .stack h2 { font-size: clamp(1.5rem, 3.4vw, 2.125rem); }
+  .stack p { margin-top: 1rem; font-size: 1.0625rem; }
+  .benefits { list-style: none; padding: 0; margin-top: 1.5rem; display: grid; gap: 1rem; }
+  .benefits li { position: relative; padding-left: 1.75rem; }
+  .benefits li::before { content: ""; position: absolute; left: 0; top: .55em; width: .65rem; height: .65rem; border-radius: 3px; background: var(--navy); }
+  .benefits strong { color: var(--ink); }
+
+  /* Cards */
+  .grid { display: grid; gap: 1.25rem; }
+  @media (min-width: 40rem) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 40rem) and (max-width: 63.99rem) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow-1); }
+  .card h3 + p { margin-top: .75rem; }
+  .card p { font-size: .9375rem; }
+  .card-accent { border-top: 5px solid var(--navy); }
+  .after-grid { margin-top: 2rem; max-width: 46rem; }
+
+  /* Process */
+  .steps { list-style: none; padding: 0; counter-reset: step; }
+  .steps li { counter-increment: step; }
+  .steps .icon { width: 4.5rem; height: 4.5rem; color: var(--navy); margin-bottom: 1.5rem; }
+  .steps h3::before { content: counter(step) ". "; }
+  .steps .gets { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .875rem; color: var(--ink); }
+  .steps .gets b { font-weight: 700; }
+  @media (min-width: 40rem) { .steps li:last-child { grid-column: 1 / -1; } }
+
+  /* Facts strip (reference stats row) */
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; text-align: center; }
+  @media (min-width: 52rem) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .facts dt { font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 800; color: var(--navy); line-height: 1.1; letter-spacing: -0.03em; }
+  .facts dd { margin: .5rem 0 0; font-size: .875rem; font-weight: 600; color: var(--slate); line-height: 1.45; }
+
+  /* Why */
+  .why .btn { margin-top: 2rem; }
+  .why-points { margin-top: 3rem; }
+  .compare-title { margin-top: 4rem; margin-bottom: 1.5rem; font-size: clamp(1.375rem, 3vw, 1.75rem); }
+  .compare { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-1); }
+  .compare th { text-align: left; font-size: .875rem; font-weight: 700; padding: 1rem 1.5rem; background: var(--deep-navy); color: var(--white); }
+  .compare td { vertical-align: top; padding: 1.25rem 1.5rem; border-top: 1px solid var(--line); font-size: .9375rem; }
+  .compare td:first-child { width: 45%; }
+  .compare td strong { display: block; color: var(--ink); }
+  .compare td span { color: var(--slate); }
+  .compare td:last-child { color: var(--ink); }
   .cell-label { display: none; }
-  @media (max-width: 46rem) {
-    .ledger thead { position: absolute; left: -9999px; }
-    .ledger, .ledger tbody, .ledger tr, .ledger td { display: block; width: 100% !important; }
-    .ledger tr { padding: 1.5rem 0; border-bottom: 1px solid var(--rule); }
-    .ledger td { border: 0; padding: 0; }
-    .ledger td + td { margin-top: .85rem; }
-    .cell-label { display: block; font-size: var(--step--1); font-weight: 600; color: var(--slate); margin-bottom: .2rem; }
-    .ledger td:last-child::before { display: none; }
+  @media (max-width: 39.99rem) {
+    .compare thead { position: absolute; left: -9999px; }
+    .compare, .compare tbody, .compare tr, .compare td { display: block; width: 100% !important; }
+    .compare tr { padding: 1.25rem; border-top: 1px solid var(--line); }
+    .compare tr:first-child { border-top: 0; }
+    .compare td { padding: 0; border: 0; }
+    .compare td + td { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+    .compare .cell-label { display: block; font-size: .75rem; font-weight: 700; color: var(--navy); margin-bottom: .2rem; }
   }
 
-  /* Process: a real sequence, so it is numbered */
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; counter-reset: step; }
-  .steps li { counter-increment: step; border-top: 2px solid var(--silver); padding-top: 1.25rem; position: relative; }
-  .steps li::before {
-    content: counter(step);
-    display: grid; place-items: center;
-    width: 2.25rem; height: 2.25rem; border-radius: 50%;
-    background: var(--navy); color: var(--white); font-weight: 700; font-size: .95rem;
-    position: absolute; top: -1.15rem; left: 0;
-  }
-  .steps h3 { margin-top: 1.4rem; }
-  .steps p { margin-top: .6rem; font-size: 1rem; }
-  .steps .when { display: block; margin-top: .9rem; font-size: var(--step--1); font-weight: 600; color: var(--slate); }
-  @media (max-width: 60rem) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 3rem; } }
-  @media (max-width: 34rem) { .steps { grid-template-columns: 1fr; } }
+  /* Pricing */
+  .card .price { font-size: clamp(1.875rem, 4.5vw, 2.5rem); font-weight: 800; color: var(--navy); letter-spacing: -0.03em; line-height: 1.1; margin-top: .75rem; }
+  .price-note { margin-top: 1.5rem; font-size: .875rem; color: var(--slate); }
 
-  /* Safeguards */
-  .safeguards { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-  .safeguards .section-head { margin-bottom: 0; }
-  .safeguards .section-head p { color: var(--silver); }
-  .guard-list { margin: 0; padding: 0; list-style: none; }
-  .guard-list li { padding: 1.5rem 0; border-top: 1px solid rgba(188, 198, 213, .28); }
-  .guard-list li:last-child { border-bottom: 1px solid rgba(188, 198, 213, .28); }
-  .guard-list p { margin-top: .5rem; font-size: 1rem; }
-  .band-navy a { color: var(--white); }
-  @media (max-width: 52rem) { .safeguards { grid-template-columns: 1fr; } }
+  /* Security */
+  .security { background: var(--deep-navy); color: var(--silver); }
+  .security h2, .security h3 { color: var(--white); }
+  .security .grid { margin-top: 2.5rem; }
+  .security .item { border-top: 1px solid rgba(188, 198, 213, .3); padding-top: 1.25rem; }
+  .security .item p { margin-top: .5rem; font-size: .9375rem; }
+  .security a { color: var(--white); }
+  .security a:hover { color: var(--silver); }
+  .security .more { margin-top: 2.5rem; }
+  @media (min-width: 64rem) { .security .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; } }
 
   /* FAQ */
-  .faq { max-width: 48rem; }
-  .faq details { border-bottom: 1px solid var(--rule); }
-  .faq details:first-of-type { border-top: 1px solid var(--rule); }
+  .faq { display: grid; gap: .75rem; max-width: 52rem; }
+  .faq details { background: var(--white); border: 1px solid var(--line); border-bottom: 2px solid var(--navy); border-radius: var(--radius-sm); }
   .faq summary {
-    cursor: pointer; list-style: none; padding: 1.4rem 2.5rem 1.4rem 0; position: relative;
-    font-weight: 700; color: var(--ink); font-size: var(--step-1); line-height: 1.35;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    min-height: 3.25rem; padding: .85rem 1.1rem; cursor: pointer; list-style: none;
+    font-weight: 700; font-size: .9375rem; color: var(--ink); line-height: 1.4; border-radius: var(--radius-sm);
   }
+  .faq summary:hover { color: var(--navy); }
+  .faq summary:active { background: var(--mist); }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after {
-    content: ""; position: absolute; right: .35rem; top: 50%; width: .7rem; height: .7rem;
-    border-right: 2.5px solid var(--navy); border-bottom: 2.5px solid var(--navy);
-    transform: translateY(-70%) rotate(45deg); transition: transform .2s ease;
-  }
-  .faq details[open] summary::after { transform: translateY(-25%) rotate(-135deg); }
-  .faq details p { padding: 0 0 1.5rem; max-width: 40rem; }
-  @media (prefers-reduced-motion: reduce) { .faq summary::after { transition: none; } }
+  .faq summary svg { width: 1rem; height: 1rem; flex: none; color: var(--navy); transition: transform .15s ease; }
+  .faq details[open] summary svg { transform: rotate(180deg); }
+  .faq details p { padding: 0 1.1rem 1.1rem; font-size: .9375rem; }
+  @media (prefers-reduced-motion: reduce) { .faq summary svg { transition: none; } }
 
   /* Closing CTA */
-  .cta { background: var(--navy); color: var(--silver); padding: clamp(4rem, 9vw, 6.5rem) 0; }
-  .cta .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; align-items: end; }
-  .cta h2 { color: var(--white); max-width: 18ch; }
-  .cta p { margin-top: 1.1rem; font-size: var(--step-1); line-height: 1.55; max-width: 36rem; }
-  @media (max-width: 46rem) { .cta .wrap { grid-template-columns: 1fr; align-items: start; } }
+  .closing .wrap { display: grid; gap: 2.5rem; align-items: center; }
+  .closing-art { justify-self: center; width: min(60vw, 16rem); aspect-ratio: 1; display: grid; place-items: center; background: var(--mist); border-radius: 50%; border: 1px solid var(--line); }
+  .closing-art svg { width: 62%; height: 62%; }
+  .closing p { margin-top: 1rem; font-size: 1.0625rem; max-width: 34rem; }
+  .closing .btn { margin-top: 2rem; }
+  .closing .email { margin-top: 1rem; font-size: .9375rem; }
+  @media (min-width: 52rem) { .closing .wrap { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 4rem; } .closing-art { width: 20rem; } }
 
   /* Footer */
-  .site-footer { background: var(--deep-navy); color: var(--silver); padding: 3rem 0; font-size: var(--step--1); }
-  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; align-items: flex-start; }
+  .site-footer { background: var(--deep-navy); color: var(--silver); font-size: .875rem; }
+  .footer-top { display: grid; gap: 2.5rem; padding: 3.5rem 0 3rem; }
+  @media (min-width: 52rem) { .footer-top { grid-template-columns: 1.6fr 1fr 1fr; } }
   .site-footer .wordmark b, .site-footer .wordmark b span, .site-footer .wordmark small { color: var(--white); }
-  .site-footer p { max-width: 34rem; }
-  .site-footer p + p { margin-top: .6rem; }
-  .site-footer a { color: var(--white); }
+  .site-footer .tagline { margin-top: 1rem; }
+  .site-footer h2 { font-size: .875rem; font-weight: 700; color: var(--white); letter-spacing: 0; margin-bottom: .9rem; }
+  .site-footer ul { list-style: none; padding: 0; display: grid; gap: .55rem; }
+  .site-footer a { color: var(--silver); font-weight: 500; text-decoration: none; }
+  .site-footer a:hover { color: var(--white); text-decoration: underline; }
+  .site-footer a:active { color: var(--silver); }
+  .site-footer .contact-link { display: inline-block; margin-top: 1rem; color: var(--white); font-weight: 600; }
+  .footer-bottom { border-top: 1px solid rgba(188, 198, 213, .2); padding: 1.25rem 0 1.5rem; display: grid; gap: .5rem; font-size: .8125rem; color: var(--slate); }
+  .footer-bottom p { color: #A3ADBD; }
+  @media (min-width: 52rem) { .footer-bottom { grid-template-columns: auto 1fr; gap: 2rem; } .footer-bottom p:last-child { text-align: right; } }
 </style>
 </head>
 <body>
@@ -209,203 +288,421 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Pinhole Automation home">
+    <a class="brand" href="/" aria-label="Pinhole Automation home">
       <svg viewBox="-104 -104 208 208" aria-hidden="true" data-aperture data-gap="#FFFFFF"></svg>
       <span class="wordmark"><b>Pin<span>hole</span></b><small>Automation</small></span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#automate">What we automate</a>
-      <a href="#process">How it works</a>
-      <a href="#safeguards">Safeguards</a>
-      <a href="#faq">Questions</a>
-      <a class="btn btn-primary" href="#contact">Book a <span class="long">workflow </span>review</a>
+      <a href="#projects">Services</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
     </nav>
+    <a class="btn btn-primary header-cta" href="#contact">Get in touch</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <svg class="open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
   </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main">
+    <a href="#projects">Services</a>
+    <a href="#process">Process</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-primary" href="#contact">Get in touch</a>
+  </nav>
 </header>
 
 <main id="main">
-  <section class="hero">
+  <section class="hero on-dark" aria-labelledby="hero-title">
     <div class="wrap">
       <div>
-        <h1>Less paperwork between you and the families you represent.</h1>
-        <p class="hero-lede">Pinhole Automation designs and installs AI workflows for family law practices, from the first intake call to the final decree. Your team gets hours back each week, and an attorney still reviews every output that matters.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact">Book a workflow review</a>
-          <a class="btn btn-quiet" href="#automate">See what we automate</a>
-        </div>
-        <p class="hero-note">Free 45-minute call. You keep the findings whether or not we work together.</p>
+        <h1 id="hero-title">Automation for family law firms</h1>
+        <p class="hero-lede">We connect the software your firm already uses and automate the paperwork around every matter, so your lawyers spend their hours on clients instead of admin. We work with family law practices, especially firms of 1 to 12 lawyers.</p>
+        <a class="btn btn-light" href="mailto:info@pinholeautomation.com?subject=Automation%20for%20our%20firm">Email us about your firm</a>
+        <p class="hero-note">No sales pitch. Just an honest look at where your team's time goes.</p>
       </div>
-      <div class="aperture-stage">
-        <svg viewBox="-104 -104 208 208" role="img" aria-label="Pinhole Automation aperture mark" data-aperture data-gap="#FFFFFF" data-animate></svg>
+
+      <div class="mock" aria-hidden="true">
+        <div class="mock-card">
+          <div class="mock-head">
+            <div>
+              <strong>Documents received from client</strong>
+              <span>Rivera matter, summary sent 24 hours after first upload</span>
+            </div>
+            <svg class="mock-mark" viewBox="-104 -104 208 208" data-aperture data-gap="#FFFFFF"></svg>
+          </div>
+          <ul class="mock-list">
+            <li><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>Bank statements, Jan to Nov</span><span class="tag tag-miss">December missing</span></li>
+            <li><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>2025 W-2</span><span class="tag tag-ok">Received</span></li>
+            <li><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>Pay stubs (3)</span><span class="tag tag-ok">Received</span></li>
+            <li><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>Mortgage statement</span><span class="tag tag-ok">Received</span></li>
+          </ul>
+          <div class="mock-foot">
+            <span>Summary ready for attorney review</span>
+            <span class="pill">Open summary</span>
+          </div>
+        </div>
+        <div class="mock-note">
+          <strong>Reminder sent to client</strong>
+          Hearing on Feb 18. Please bring your last three pay stubs and December bank statement.
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="band band-mist" id="automate" aria-labelledby="automate-title">
+  <section class="band band-tight band-mist short-answer" aria-labelledby="short-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="automate-title">Where your hours go, and what we take off the desk</h2>
-        <p>Family law runs on forms, documents and deadlines. We automate the repetitive parts of each matter and leave judgment, strategy and client care with your team.</p>
+      <h2 class="label" id="short-title">The short answer</h2>
+      <p>Pinhole Automation takes the repetitive, non-billable work off your firm's plate: client intake, document collection, reminders and form preparation. We build it into the tools you already use, and your attorneys stay in charge of every decision.</p>
+    </div>
+  </section>
+
+  <section class="band intro" aria-labelledby="intro-title">
+    <div class="wrap">
+      <h2 id="intro-title">Spend your hours on the work only a lawyer can do</h2>
+      <p class="sub">Leave the routine to us.</p>
+      <p class="lede">Every family law matter carries the same administrative load: chasing documents, answering scheduling questions, retyping the same facts into form after form. We plug into the systems your firm already runs, connect them to each other, and automate those steps from start to finish. Your lawyers get capacity back, and that time goes to the client work that actually needs them.</p>
+    </div>
+  </section>
+
+  <section class="band band-mist" id="about" aria-label="About us">
+    <div class="wrap stack">
+      <div>
+        <span class="label">Who we are</span>
+        <h2>A small team that builds for law practices</h2>
+        <p>Pinhole Automation is a team of automation engineers and process consultants focused on one kind of client: family law firms. We keep our teams small and experienced, so the people you speak with at the start are the same people who build and support your system.</p>
       </div>
-      <table class="ledger">
-        <thead>
-          <tr><th scope="col">The task</th><th scope="col">What automation handles</th><th scope="col">What stays with your team</th></tr>
-        </thead>
+      <div>
+        <span class="label">Who we serve</span>
+        <h2>Family law firms, from solo practices to growing teams</h2>
+        <p>We work with family law offices of every size. Most of our clients have between 1 and 12 lawyers: big enough to feel the weight of the administrative work, small enough that every hour of attorney time counts.</p>
+      </div>
+      <div>
+        <span class="label">Why automate</span>
+        <h2>Why family law firms are turning to automation</h2>
+        <p>Is administrative work squeezing out your billable hours? Do clients call with a steady stream of quick questions that each take ten minutes to answer? Those are signs that a person is doing work a system could handle. Here's what changes when it does:</p>
+        <ul class="benefits">
+          <li><strong>Fewer interruptions.</strong> Routine questions about fees, office hours and next steps get answered without pulling a lawyer away from a draft.</li>
+          <li><strong>Documents arrive faster.</strong> Clients are reminded automatically, and you can see what's still missing at a glance.</li>
+          <li><strong>Clients come prepared.</strong> Reminders before each court date tell them what to bring and what to expect.</li>
+          <li><strong>No lead goes cold overnight.</strong> Inquiries that come in after hours get an answer and a booking link right away.</li>
+          <li><strong>More billable time.</strong> The hours you save on admin go back into client work.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="start-title">Wherever you're starting from, we can help</h2>
+        <p class="lede">You don't need a plan before you call us. Most firms arrive at one of three starting points.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>You're not sure where to start</h3>
+          <p>We'll talk through what's slowing your firm down and which numbers matter most to you, then show you where automation would make the biggest difference.</p>
+        </div>
+        <div class="card">
+          <h3>You have an idea</h3>
+          <p>Bring it to us. We'll test it against how your firm actually works, fill in the gaps and shape it into something worth building.</p>
+        </div>
+        <div class="card">
+          <h3>You know exactly what you need</h3>
+          <p>We'll agree on how success will be measured, then get straight to building.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-mist" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="projects-title">What we can build for your firm</h2>
+        <p class="lede">A few examples of the systems we build for family law practices. Your firm's version will be shaped around how you already work.</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card card-accent">
+          <h3>Secure document upload with attorney summaries</h3>
+          <p>Clients upload documents to a secure portal whenever it suits them. A day after the first file arrives, the attorney gets one AI-written summary of everything received, instead of a notification for every file.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>Court date reminders with prep lists</h3>
+          <p>Clients get automatic reminders before each court date, along with a short list of what to bring and what to expect. That means fewer last-minute calls and better-prepared clients.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>Client intake and consultation booking</h3>
+          <p>Website inquiries go straight to your booking calendar. Once a consultation is booked, the client receives your intake questionnaire, their answers are organized into a conflict-check summary, and a draft engagement letter is ready for attorney review.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>Financial disclosure checks</h3>
+          <p>As clients upload financial records, the system checks for gaps, such as a missing month of bank statements, and texts the client to fill them. Once everything is in, it pulls the key figures into a draft financial affidavit and a transaction timeline for your review.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>Court-ready documents from your templates</h3>
+          <p>Enter a case's basic facts once. The system fills in your state-specific petitions, motions and parenting plans, formatted to the local court's rules for margins, fonts and citations.</p>
+        </article>
+        <article class="card card-accent">
+          <h3>A website assistant that stays in its lane</h3>
+          <p>A rules-based assistant answers administrative questions only, such as hours, fees, location and weekend consultations, then sends visitors to your booking page. It never gives legal advice, and it captures leads around the clock.</p>
+        </article>
+      </div>
+      <p class="after-grid">These are examples, not a menu. If a task in your office is repetitive and follows clear rules, there's a good chance we can automate it.</p>
+    </div>
+  </section>
+
+  <section class="band" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="process-title">How we work</h2>
+        <p class="lede">Five stages. Each one ends with something you can use, and no stage begins until you've seen and approved what it costs.</p>
+      </div>
+      <ol class="grid grid-2 steps">
+        <li class="card">
+          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="21" r="12"/><path d="M30 30l10 10"/><path d="M15 21h12M21 15v12" opacity=".5"/></svg>
+          <h3>Discovery</h3>
+          <p>We learn how your firm runs today: where the time goes, what frustrates your team and which results matter most.</p>
+          <p class="gets"><b>You get:</b> a clear picture of what to fix first.</p>
+        </li>
+        <li class="card">
+          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3"/><path d="M7 17h34M15 25h8M15 31h14"/><path d="M33 25v8" opacity=".5"/></svg>
+          <h3>Solution design</h3>
+          <p>We design the system around your process and the tools you already use, and put a fixed price on it.</p>
+          <p class="gets"><b>You get:</b> a written plan with a fixed quote.</p>
+        </li>
+        <li class="card">
+          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M29 9a8 8 0 0 0-9.5 10.5L8 31a3.5 3.5 0 0 0 5 5l11.5-11.5A8 8 0 0 0 35 15l-5 5-4-1-1-4z"/></svg>
+          <h3>Build</h3>
+          <p>We build and test with sample data, and you hear from us throughout, not just at the end.</p>
+          <p class="gets"><b>You get:</b> a working system ready for your review.</p>
+        </li>
+        <li class="card">
+          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6c6 4 9 11 8 20l-4 6h-8l-4-6c-1-9 2-16 8-20z"/><circle cx="24" cy="18" r="3"/><path d="M16 26l-5 6 7 1M32 26l5 6-7 1M21 37l3 5 3-5"/></svg>
+          <h3>Launch</h3>
+          <p>We switch it on with real matters, train your team and stay close through the first few weeks.</p>
+          <p class="gets"><b>You get:</b> a live system and a team that knows how to use it.</p>
+        </li>
+        <li class="card">
+          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M39 24a15 15 0 0 1-26 10"/><path d="M9 24a15 15 0 0 1 26-10"/><path d="M35 6v8h-8M13 42v-8h8"/></svg>
+          <h3>Maintain and improve</h3>
+          <p>We monitor the system, fix issues quickly and fine-tune it as your firm changes. When you're ready, we take on the next improvement.</p>
+          <p class="gets"><b>You get:</b> a system that keeps up with your firm.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band-tight" aria-label="At a glance" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <dl class="facts">
+        <div><dt>1&ndash;12</dt><dd>lawyers per firm is our sweet spot</dd></div>
+        <div><dt>Fixed</dt><dd>prices, quoted before work starts</dd></div>
+        <div><dt>Weeks</dt><dd>not quarters, for most workflows</dd></div>
+        <div><dt>Zero</dt><dd>systems you need to replace</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band band-mist why" aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title">Why firms work with Pinhole</h2>
+      <p class="lede" style="margin-top:1rem">We look at your process first and the technology second. AI is part of the toolkit when it genuinely helps, and we'll tell you when a simpler fix will do the job.</p>
+      <a class="btn btn-primary" href="#contact">Talk to us about your firm</a>
+
+      <div class="grid grid-2 why-points">
+        <div class="card">
+          <h3>Results you can measure</h3>
+          <p>Every project starts with the outcome you want, like hours saved, faster intake or fewer missing documents. We build to move those numbers, not to add technology for its own sake.</p>
+        </div>
+        <div class="card">
+          <h3>Confidentiality built in from day one</h3>
+          <p>Client information gets the care your professional duties require: controlled access, a record of what the system did and when, and a setup that holds up if anyone asks.</p>
+        </div>
+        <div class="card">
+          <h3>Works with what you already have</h3>
+          <p>We connect to your existing practice management, email, calendar and document tools. No starting over, and no second system to maintain alongside the first.</p>
+        </div>
+        <div class="card">
+          <h3>Straight talk, no hype</h3>
+          <p>We'll be honest about what automation can and can't do for your firm, and we'll guide you through the change with a clear plan and a steady focus on results.</p>
+        </div>
+      </div>
+
+      <h3 class="compare-title">Where consulting projects usually go wrong, and what we do instead</h3>
+      <table class="compare">
+        <thead><tr><th scope="col">What usually goes wrong</th><th scope="col">What we do instead</th></tr></thead>
         <tbody>
           <tr>
-            <td><h3>New client intake</h3></td>
-            <td><span class="cell-label">What automation handles</span>An online intake that collects party, children and asset details, runs conflict checks against your client list, and drafts the engagement letter.</td>
-            <td><span class="cell-label">What stays with your team</span>Deciding whether to take the matter.</td>
+            <td><span class="cell-label">What usually goes wrong</span><strong>Weeks without an update</strong><span>You couldn't tell whether anything was happening.</span></td>
+            <td><span class="cell-label">What we do instead</span>You hear regularly from the people building your system, not just at the finish line.</td>
           </tr>
           <tr>
-            <td><h3>Financial disclosures</h3></td>
-            <td><span class="cell-label">What automation handles</span>Document requests and reminders to clients, then sorting pay stubs, tax returns and bank statements into a draft financial affidavit.</td>
-            <td><span class="cell-label">What stays with your team</span>Checking the figures and signing off.</td>
+            <td><span class="cell-label">What usually goes wrong</span><strong>Timelines measured in quarters</strong><span>By launch, the firm's needs had already moved on.</span></td>
+            <td><span class="cell-label">What we do instead</span>Experienced builders working with modern AI tools, so most integrations and workflows go live within weeks.</td>
           </tr>
           <tr>
-            <td><h3>Support calculations</h3></td>
-            <td><span class="cell-label">What automation handles</span>Child and spousal support worksheets pre-filled from disclosed income, using your state's guidelines.</td>
-            <td><span class="cell-label">What stays with your team</span>Testing assumptions and arguing deviations.</td>
+            <td><span class="cell-label">What usually goes wrong</span><strong>Problems that started at launch</strong><span>Go-live kicked off a long run of fixes.</span></td>
+            <td><span class="cell-label">What we do instead</span>Careful testing before launch, and hands-on support through the first weeks after it.</td>
           </tr>
           <tr>
-            <td><h3>Deadlines and calendaring</h3></td>
-            <td><span class="cell-label">What automation handles</span>Hearing dates, discovery deadlines and parenting-plan milestones read from filings and added to your firm calendar.</td>
-            <td><span class="cell-label">What stays with your team</span>Confirming dates before anything is final.</td>
-          </tr>
-          <tr>
-            <td><h3>Client updates</h3></td>
-            <td><span class="cell-label">What automation handles</span>Plain-language status updates and answers to routine questions, so fewer calls start with "any news?"</td>
-            <td><span class="cell-label">What stays with your team</span>Anything emotional, sensitive or strategic.</td>
-          </tr>
-          <tr>
-            <td><h3>First drafts</h3></td>
-            <td><span class="cell-label">What automation handles</span>Petitions, discovery requests and parenting plans drafted from your own templates and the facts already in the file.</td>
-            <td><span class="cell-label">What stays with your team</span>Editing, approving and filing.</td>
+            <td><span class="cell-label">What usually goes wrong</span><strong>A slide deck and a bill</strong><span>Recommendations nobody could act on.</span></td>
+            <td><span class="cell-label">What we do instead</span>Discovery ends with clear next steps, and design turns them into a priced plan that's ready to build.</td>
           </tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <section class="band" id="process" aria-labelledby="process-title">
+  <section class="band" id="pricing" aria-labelledby="pricing-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="process-title">How an engagement works</h2>
-        <p>We start with one workflow, prove it on real work, then add the next. You won't need to replace your case management software.</p>
+      <div class="head">
+        <h2 id="pricing-title">Clear, fixed pricing</h2>
+        <p class="lede">Every build has a fixed scope and a written quote before any work starts. There's no hourly meter running in the background.</p>
       </div>
-      <ol class="steps">
-        <li>
-          <h3>Workflow review</h3>
-          <p>A call with you and your staff to map where time goes on a typical matter, from intake to decree.</p>
-          <span class="when">45 minutes, free</span>
-        </li>
-        <li>
-          <h3>Blueprint</h3>
-          <p>A written plan that ranks what's worth automating, fits the tools you already use, and gives a fixed price for each piece.</p>
-          <span class="when">Within one week</span>
-        </li>
-        <li>
-          <h3>Build and test</h3>
-          <p>We build the first workflow and test it on sample matters. Live client data goes in only after you approve the results.</p>
-          <span class="when">A few weeks per workflow</span>
-        </li>
-        <li>
-          <h3>Train and support</h3>
-          <p>Hands-on training for attorneys and staff, then monthly check-ins to tune what's working and fix what isn't.</p>
-          <span class="when">Ongoing</span>
-        </li>
-      </ol>
+      <div class="grid grid-2">
+        <div class="card card-accent">
+          <h3>Integrations and workflows</h3>
+          <p class="price">$1k&ndash;$10k</p>
+          <p style="margin-top:.75rem">Connect the systems you already run, and automate a process from start to finish.</p>
+        </div>
+        <div class="card card-accent">
+          <h3>Larger custom systems</h3>
+          <p class="price">$10k&ndash;$100k</p>
+          <p style="margin-top:.75rem">Bigger or more complex builds: systems your firm relies on every day, designed around how you work.</p>
+        </div>
+      </div>
+      <p class="price-note">These are typical ranges. Your quote depends on the scope we agree together.</p>
     </div>
   </section>
 
-  <section class="band band-navy on-dark" id="safeguards" aria-labelledby="safeguards-title">
-    <div class="wrap safeguards">
-      <div class="section-head">
-        <h2 id="safeguards-title">Built for privileged and sensitive information</h2>
-        <p>Family law files hold children's details, finances and allegations of abuse. Every system we build is designed around confidentiality first.</p>
+  <section class="band security on-dark" aria-labelledby="security-title">
+    <div class="wrap">
+      <h2 id="security-title">Built for confidential client information</h2>
+      <p class="lede" style="margin-top:1rem">Family law files hold some of the most sensitive information there is. We treat it that way.</p>
+      <div class="grid grid-2">
+        <div class="item">
+          <h3>Secure hosting</h3>
+          <p>Systems run in a secure cloud environment or on your own servers, whichever suits your firm.</p>
+        </div>
+        <div class="item">
+          <h3>Encryption</h3>
+          <p>Client information is encrypted while it's stored and while it moves between systems.</p>
+        </div>
+        <div class="item">
+          <h3>Multi-factor sign-in</h3>
+          <p>Every account that can reach client information is protected with multi-factor authentication.</p>
+        </div>
+        <div class="item">
+          <h3>Fits your workflow</h3>
+          <p>We build around the way your firm already works, so security doesn't come at the cost of extra steps.</p>
+        </div>
       </div>
-      <ul class="guard-list">
-        <li>
-          <h3>An attorney in the loop</h3>
-          <p>Nothing goes to a client, opposing counsel or the court without review by someone at your firm. Automation drafts; your lawyers decide.</p>
-        </li>
-        <li>
-          <h3>Your data stays yours</h3>
-          <p>We set up AI tools so client information is not used to train models, and we work only with vendors that sign data protection agreements.</p>
-        </li>
-        <li>
-          <h3>Access controls and an audit trail</h3>
-          <p>Staff see only the matters they work on, and every automated step is logged so you can show what happened and when.</p>
-        </li>
-        <li>
-          <h3>Aligned with your ethical duties</h3>
-          <p>Our setup follows the duties of competence, confidentiality and supervision covered in <a href="https://www.americanbar.org/news/abanews/aba-news-archives/2024/07/aba-issues-first-ethics-guidance-ai-tools/" rel="noopener">ABA Formal Opinion 512</a> on generative AI, and we adapt it to your state bar's guidance.</p>
-        </li>
-      </ul>
+      <p class="more"><a href="/privacy.html">Read our privacy policy</a></p>
     </div>
   </section>
 
-  <section class="band" id="faq" aria-labelledby="faq-title">
+  <section class="band band-mist" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="faq-title">Questions firms ask us</h2>
-      </div>
+      <div class="head"><h2 id="faq-title">Common questions</h2></div>
       <div class="faq">
         <details>
-          <summary>Do we need to change our case management software?</summary>
-          <p>No. We build around the practice management, document and calendar tools you already use. If a tool you rely on can't support a workflow safely, we'll tell you in the blueprint before you spend anything.</p>
+          <summary>Do we need to replace our current software?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p>No. We build around the practice management, email, calendar and document tools you already use. If something you rely on can't support a workflow safely, we'll tell you during design, before you've spent anything on the build.</p>
         </details>
         <details>
-          <summary>Will the AI give legal advice to our clients?</summary>
-          <p>No. Client-facing automation sticks to status updates, document requests and routine logistics. Anything that touches advice, strategy or a sensitive situation goes to a person at your firm.</p>
+          <summary>Will the automation give legal advice to our clients?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p>No. Anything client-facing sticks to logistics: reminders, document requests, scheduling and approved answers to administrative questions. Anything that touches advice or strategy goes to a person at your firm.</p>
         </details>
         <details>
-          <summary>What size firm is this for?</summary>
-          <p>Solo practitioners through mid-sized family law firms. Smaller firms usually start with intake and disclosures; larger firms often start with drafting and calendaring across several attorneys.</p>
+          <summary>What size firms do you work with?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p>Family law firms of every size. Most of our clients have between 1 and 12 lawyers.</p>
         </details>
         <details>
-          <summary>How soon will we see a difference?</summary>
-          <p>We start with the one workflow that costs you the most time, so you'll see a difference as soon as that first workflow goes live, usually within weeks, not months.</p>
+          <summary>How much does a project cost?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p>Smaller integrations and workflows typically cost $1,000 to $10,000. Larger custom systems typically cost $10,000 to $100,000. Every build has a fixed scope and a written quote before work starts.</p>
         </details>
         <details>
-          <summary>How is pricing structured?</summary>
-          <p>Each workflow in your blueprint has a fixed project price, so you know the cost before work begins. Ongoing support is a flat monthly fee you can cancel at any time.</p>
+          <summary>How long does a build take?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p>Most integrations and workflows go live within weeks. Larger custom systems take longer, and your plan will include a timeline alongside the price.</p>
+        </details>
+        <details>
+          <summary>How do you protect client information?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p>Systems run in a secure cloud environment or on your own servers. Client information is encrypted, and every account that can reach it requires multi-factor sign-in. Our <a href="/privacy.html">privacy policy</a> has the details.</p>
+        </details>
+        <details>
+          <summary>What happens after launch?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p>We stay close through the first few weeks, then keep the system monitored and maintained. As your firm changes, we fine-tune it and help with the next improvement when you're ready.</p>
+        </details>
+        <details>
+          <summary>Who will we be working with?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <p>A small, experienced team. The people you talk with during discovery are the same people who build and support your system.</p>
         </details>
       </div>
     </div>
   </section>
 
-  <section class="cta on-dark" id="contact" aria-labelledby="contact-title">
+  <section class="band closing" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <div>
-        <h2 id="contact-title">Find out where your firm's hours go</h2>
-        <p>Book a free 45-minute workflow review. You'll leave with a short list of what's worth automating first.</p>
+      <div class="closing-art" aria-hidden="true">
+        <svg viewBox="-104 -104 208 208" data-aperture data-gap="#F2F5F9"></svg>
       </div>
-      <a class="btn btn-primary" href="mailto:info@pinholeautomation.com?subject=Workflow%20review">Book a workflow review</a>
+      <div>
+        <h2 id="contact-title">Find out where automation could help your firm</h2>
+        <p>Tell us a little about your practice and what's taking up your team's time. We'll set up a call to talk it through, with no obligation.</p>
+        <a class="btn btn-primary" href="mailto:info@pinholeautomation.com?subject=Automation%20for%20our%20firm">Email us</a>
+        <p class="email">Or write to <a href="mailto:info@pinholeautomation.com">info@pinholeautomation.com</a></p>
+        <!-- Calendly booking link can be added here later -->
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer on-dark">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Pinhole Automation home">
-      <svg viewBox="-104 -104 208 208" aria-hidden="true" data-aperture data-gap="#07295F" data-reversed></svg>
-      <span class="wordmark"><b>Pin<span>hole</span></b><small>Automation</small></span>
-    </a>
-    <div>
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="/" aria-label="Pinhole Automation home">
+          <svg viewBox="-104 -104 208 208" aria-hidden="true" data-aperture data-gap="#07295F" data-reversed></svg>
+          <span class="wordmark"><b>Pin<span>hole</span></b><small>Automation</small></span>
+        </a>
+        <p class="tagline">Automation for family law firms.</p>
+        <a class="contact-link" href="mailto:info@pinholeautomation.com">info@pinholeautomation.com</a>
+      </div>
+      <nav aria-labelledby="footer-explore">
+        <h2 id="footer-explore">Explore</h2>
+        <ul>
+          <li><a href="/#projects">Services</a></li>
+          <li><a href="/#process">Process</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-legal">
+        <h2 id="footer-legal">Legal</h2>
+        <ul>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms of service</a></li>
+          <li><a href="/cookies.html">Cookie policy</a></li>
+          <li><a href="/accessibility.html">Accessibility</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year">2026</span> Pinhole Automation</p>
       <p>Pinhole Automation is a consulting firm, not a law firm, and does not provide legal advice.</p>
-      <p>&copy; <span id="year">2026</span> Pinhole Automation. <a href="mailto:info@pinholeautomation.com">info@pinholeautomation.com</a></p>
     </div>
   </div>
 </footer>
 
 <script>
 (() => {
-  const R = 100, CURVE = 0.14;
+  // Aperture logo mark, drawn from the brand's six-blade shutter.
+  const R = 100, CURVE = 0.14, OPEN = 34;
   const COLORS = { navy: "#0B347D", silver: "#BCC6D5", white: "#FFFFFF" };
-
-  // Six blades around a hexagonal opening of radius h. Each blade is bounded by two
-  // extended hexagon edges (bowed into a curve) and an arc of the outer circle.
   function blades(h) {
     const V = [], E = [], C = [];
     for (let i = 0; i < 6; i++) {
@@ -431,53 +728,37 @@
     }
     return out;
   }
-
-  function build(svg) {
+  const ns = "http://www.w3.org/2000/svg";
+  document.querySelectorAll("svg[data-aperture]").forEach((svg) => {
     const reversed = svg.hasAttribute("data-reversed");
     const gap = svg.getAttribute("data-gap") || "#FFFFFF";
-    const ns = "http://www.w3.org/2000/svg";
-    const g = document.createElementNS(ns, "g");
-    const paths = [];
-    for (let i = 0; i < 6; i++) {
+    blades(OPEN).forEach((d, i) => {
       const p = document.createElementNS(ns, "path");
+      p.setAttribute("d", d);
       p.setAttribute("fill", reversed ? (i % 2 ? COLORS.silver : COLORS.white) : (i % 2 ? COLORS.silver : COLORS.navy));
       p.setAttribute("stroke", gap);
       p.setAttribute("stroke-width", "5");
       p.setAttribute("stroke-linejoin", "round");
-      g.appendChild(p); paths.push(p);
-    }
-    svg.appendChild(g);
-    return { g, paths };
-  }
-
-  function draw(parts, h, rot) {
-    blades(h).forEach((d, i) => parts.paths[i].setAttribute("d", d));
-    parts.g.setAttribute("transform", `rotate(${rot})`);
-  }
-
-  const OPEN = 34;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  document.querySelectorAll("svg[data-aperture]").forEach((svg) => {
-    const parts = build(svg);
-    if (!svg.hasAttribute("data-animate") || reduce) { draw(parts, OPEN, 0); return; }
-
-    // The one orchestrated moment: the aperture opens once, on load.
-    const START = 1.5, DUR = 1800, DELAY = 250;
-    draw(parts, START, -75);
-    const ease = (t) => 1 - Math.pow(1 - t, 4);
-    let t0 = null;
-    const step = (now) => {
-      if (t0 === null) t0 = now + DELAY;
-      const t = Math.min(Math.max((now - t0) / DUR, 0), 1);
-      const k = ease(t);
-      draw(parts, START + (OPEN - START) * k, -75 * (1 - k));
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+      svg.appendChild(p);
+    });
   });
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+  // Mobile menu: opens instantly, closes on link tap or Escape.
+  const btn = document.querySelector(".menu-btn");
+  const menu = document.getElementById("mobile-nav");
+  if (btn && menu) {
+    const set = (open) => {
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menu.classList.toggle("is-open", open);
+    };
+    btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+  }
+
+  const y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
 })();
 </script>
 </body>
