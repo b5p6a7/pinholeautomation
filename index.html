@@ -130,30 +130,31 @@
     .hero-lede { font-size: 1.125rem; }
   }
 
-  /* Hero mockup: the one bold element */
-  .mock { position: relative; max-width: 30rem; width: 100%; justify-self: center; padding-bottom: 5.5rem; }
-  .mock-card { background: var(--white); color: var(--body); border-radius: var(--radius); box-shadow: 0 24px 60px rgba(0, 0, 0, .28), 0 4px 12px rgba(0, 0, 0, .12); overflow: hidden; }
-  .mock-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
-  .mock-head strong { display: block; color: var(--ink); font-size: .9375rem; line-height: 1.3; }
-  .mock-head span { display: block; font-size: .75rem; color: var(--slate); line-height: 1.4; }
-  .mock-mark { width: 1.75rem; height: 1.75rem; flex: none; }
-  .mock-list { list-style: none; padding: .5rem 1.25rem; }
-  .mock-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .65rem 0; font-size: .8125rem; line-height: 1.4; border-bottom: 1px solid var(--line); }
-  .mock-list li:last-child { border-bottom: 0; }
-  .mock-list .file { display: flex; align-items: center; gap: .6rem; color: var(--ink); font-weight: 600; }
-  .mock-list .file svg { width: 1rem; height: 1rem; flex: none; color: var(--slate); }
-  .tag { flex: none; font-size: .6875rem; font-weight: 700; padding: .2rem .55rem; border-radius: 999px; white-space: nowrap; }
-  .tag-ok { background: #E7EEF8; color: var(--navy); }
-  .tag-miss { background: var(--deep-navy); color: var(--white); }
-  .mock-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1.25rem; background: var(--mist); font-size: .8125rem; color: var(--ink); font-weight: 600; }
-  .mock-foot .pill { background: var(--navy); color: var(--white); font-size: .75rem; padding: .4rem .8rem; border-radius: 999px; white-space: nowrap; }
-  .mock-note {
-    position: absolute; right: -.25rem; bottom: 0; width: min(17rem, 78%);
-    background: var(--white); border-radius: 12px; padding: .85rem 1rem; box-shadow: var(--shadow-2);
-    border-left: 4px solid var(--navy); font-size: .75rem; line-height: 1.5; color: var(--body);
-  }
-  .mock-note strong { display: block; color: var(--ink); font-size: .8125rem; margin-bottom: .15rem; }
-  @media (min-width: 64rem) { .mock { justify-self: end; } .mock-note { right: -1.5rem; } }
+  /* Hero visual: new-client intake timeline */
+  .vis { position: relative; width: 100%; max-width: 30rem; justify-self: start; }
+  @media (min-width: 64rem) { .vis { justify-self: end; } }
+  .vcard { background: var(--white); border-radius: var(--radius); box-shadow: 0 24px 60px rgba(0,0,0,.28), 0 4px 12px rgba(0,0,0,.12); overflow: hidden; color: var(--body); }
+  .vhead { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+  .vhead strong { display: block; color: var(--ink); font-size: .9375rem; line-height: 1.3; }
+  .vhead span { display: block; font-size: .75rem; color: var(--slate); line-height: 1.4; }
+  .vhead svg { width: 1.75rem; height: 1.75rem; flex: none; }
+
+  .tl { list-style: none; margin: 0; padding: 1rem 1.25rem .5rem; }
+  .tl li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: 0 0 1.1rem 2.25rem; }
+  .tl li::before { content: ""; position: absolute; left: .7rem; top: 1.5rem; bottom: .1rem; width: 2px; background: var(--line); }
+  .tl li:last-child::before { display: none; }
+  .tl .dot { position: absolute; left: 0; top: .05rem; width: 1.45rem; height: 1.45rem; border-radius: 50%; display: grid; place-items: center; }
+  .tl .done .dot { background: var(--navy); color: var(--white); }
+  .tl .wait .dot { background: var(--white); border: 2px solid var(--navy); }
+  .tl .wait .dot::after { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--navy); }
+  .tl .dot svg { width: .8rem; height: .8rem; }
+  .tl b { color: var(--ink); font-size: .8125rem; line-height: 1.4; }
+  .tl small { grid-column: 1; font-size: .75rem; color: var(--slate); line-height: 1.4; }
+  .tl em { grid-row: 1; grid-column: 2; font-style: normal; font-size: .6875rem; font-weight: 700; padding: .15rem .55rem; border-radius: 999px; background: #E7EEF8; color: var(--navy); align-self: start; white-space: nowrap; }
+  .tl .wait em { background: var(--deep-navy); color: var(--white); }
+  .tl-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 1.25rem; background: var(--mist); font-size: .8125rem; font-weight: 600; color: var(--ink); }
+  .tl-foot .pill { background: var(--navy); color: var(--white); font-size: .75rem; padding: .4rem .8rem; border-radius: 999px; white-space: nowrap; }
+
 
   /* Bands */
   .band { padding: var(--band) 0; }
@@ -326,29 +327,20 @@
         <p class="hero-note">No sales pitch. Just an honest look at where your team's time goes.</p>
       </div>
 
-      <div class="mock" aria-hidden="true">
-        <div class="mock-card">
-          <div class="mock-head">
-            <div>
-              <strong>Documents received from client</strong>
-              <span>Rivera matter, summary sent 24 hours after first upload</span>
-            </div>
-            <svg class="mock-mark" viewBox="-104 -104 208 208" data-aperture data-gap="#FFFFFF"></svg>
+      <div class="vis" aria-hidden="true">
+        <div class="vcard">
+          <div class="vhead">
+            <div><strong>New client intake</strong><span>Rivera matter, handled from first inquiry</span></div>
+            <svg viewBox="-104 -104 208 208" data-aperture data-gap="#FFFFFF"></svg>
           </div>
-          <ul class="mock-list">
-            <li><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>Bank statements, Jan to Nov</span><span class="tag tag-miss">December missing</span></li>
-            <li><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>2025 W-2</span><span class="tag tag-ok">Received</span></li>
-            <li><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>Pay stubs (3)</span><span class="tag tag-ok">Received</span></li>
-            <li><span class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>Mortgage statement</span><span class="tag tag-ok">Received</span></li>
-          </ul>
-          <div class="mock-foot">
-            <span>Summary ready for attorney review</span>
-            <span class="pill">Open summary</span>
-          </div>
-        </div>
-        <div class="mock-note">
-          <strong>Reminder sent to client</strong>
-          Hearing on Feb 18. Please bring your last three pay stubs and December bank statement.
+          <ol class="tl">
+            <li class="done"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Inquiry received</b><em>Done</em><small>From your website at 9:42 pm</small></li>
+            <li class="done"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Consultation booked</b><em>Done</em><small>Thursday, Jan 8 at 10:00 am</small></li>
+            <li class="done"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Intake questionnaire returned</b><em>Done</em><small>Sent automatically after booking</small></li>
+            <li class="done"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Conflict check summary</b><em>Done</em><small>No matches in your client list</small></li>
+            <li class="wait"><span class="dot"></span><b>Engagement letter drafted</b><em>Needs review</em><small>Waiting for attorney approval</small></li>
+          </ol>
+          <div class="tl-foot"><span>Ready for your review</span><span class="pill">Open draft</span></div>
         </div>
       </div>
     </div>
