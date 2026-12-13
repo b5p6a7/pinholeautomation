@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/analytics.js" defer></script>
 <style>
   :root { --navy:#0B347D; --deep-navy:#07295F; --silver:#BCC6D5; --slate:#7E8796; --white:#FFFFFF; --mist:#F2F5F9; --ink:#07295F; --body:#33405A; --line:#DDE3EC; --navy-hover:#0E3F96; --gutter:1.25rem; }
   @media (min-width:40rem) { :root { --gutter:1.75rem; } }
@@ -19,6 +20,13 @@
   p, ul { margin:0; }
   p + p, h2 + p, h2 + ul, p + ul, ul + p { margin-top:1rem; }
   ul { padding-left:1.25rem; } li + li { margin-top:.5rem; }
+  .table-wrap { margin-top:1.25rem; overflow-x:auto; border:1px solid var(--line); border-radius:10px; }
+  .table-wrap + p { margin-top:1rem; }
+  table { width:100%; border-collapse:collapse; font-size:.9375rem; }
+  @media (max-width:39.99rem) { table { font-size:.8125rem; } th, td { padding:.6rem .6rem !important; } }
+  th { text-align:left; background:var(--mist); color:var(--ink); font-weight:700; padding:.75rem 1rem; }
+  td { padding:.75rem 1rem; border-top:1px solid var(--line); vertical-align:top; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.875em; color:var(--ink); }
   a { color:var(--navy); font-weight:600; text-underline-offset:3px; }
   a:hover { color:var(--navy-hover); }
   a:active { color:var(--deep-navy); }
